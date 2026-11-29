@@ -1,0 +1,32 @@
+[package]
+name = "a1-lob-simulator"
+version = "0.1.0"
+edition = "2021"
+description = "Clean-room zero-allocation L2/L3 LOB + latency + FIFO fill replay simulator"
+license = "MIT"
+
+[lib]
+name = "a1_lob_simulator"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "a1-bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "a1-replay"
+path = "src/bin/replay.rs"
+
+[[bench]]
+name = "tick_bench"
+harness = false
+
+[dev-dependencies]
+criterion = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

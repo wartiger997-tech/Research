@@ -1,0 +1,7 @@
+.upstream_cache/
+target/
+__pycache__/
+*.so
+*.dylib
+*.dll
+.pytest_cache/
